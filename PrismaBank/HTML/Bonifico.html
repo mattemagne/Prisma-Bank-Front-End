@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinFlow – Bonifico</title>
+  <link rel="stylesheet" href="../CSS/bonifico.css" />
+  <script src="../JS/refresh.js"></script>
+  <script src="../JS/bonifico.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+</head>
+<body>
+
+<div class="page">
+  <header class="topbar">
+    <button class="back-btn" onclick="confirmBack()">
+      <i class="fas fa-arrow-left"></i> Home
+    </button>
+    <h1>Bonifico Bancario</h1>
+  </header>
+
+  <main class="content">
+    <!-- FORM BONIFICO -->
+    <section class="card">
+      <h2>Nuovo Bonifico</h2>
+
+      <form id="bonifico-form">
+        <div class="field">
+          <label>Beneficiario</label>
+          <input type="text" placeholder="Nome e Cognome" required id="beneficiario"/>
+        </div>
+
+        <div class="field">
+          <label>IBAN</label>
+          <input type="text" id="iban"  placeholder="IT00 X000 0000 0000 0000 000" required />
+        </div>
+
+        <div class="field-group">
+          <div class="field">
+            <label>Importo (€)</label>
+            <input type="number" step="0.01" id="importo"placeholder="0,00" required />
+          </div>
+
+          <div class="field">
+            <label>Data</label>
+            <input type="date" id="data"/>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Causale</label>
+          <textarea id="causale" placeholder="Descrizione del pagamento" required></textarea>
+        </div>
+
+        <button type="submit" class="primary-btn">
+          Esegui bonifico
+        </button>
+      </form>
+    </section>
+
+    <section class="card contacts">
+      <h3>Contatti frequenti</h3>
+      <div class="contact-item" data-name="Mario Rossi" data-iban="IT60X0542811101000000123456">
+        <i class="fas fa-user"></i>
+        <div>
+          <strong>Mario Rossi</strong>
+            <span>IT60X0542811101000000123456</span>
+        </div>
+      </div>
+
+        <div class="contact-item" data-name="Studio Bianchi" data-iban="IT12X0300203281000000123457">
+          <i class="fas fa-building"></i>
+          <div>
+              <strong>Studio Bianchi</strong>
+              <span>IT12X0300203281000000123457</span>
+          </div>
+        </div>
+
+        <div class="contact-item" data-name="Giulia Verdi" data-iban="IT45X0100503309000000123458">
+          <i class="fas fa-user"></i>
+          <div>
+            <strong>Giulia Verdi</strong>
+            <span>IT45X0100503309000000123458</span>
+          </div>
+      </div>
+    </section>
+
+    <!-- STORICO -->
+    <section class="card history-full">
+      <h2>Storico Bonifici</h2>
+      <div id="storico-list"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+function confirmBack() {
+  if (confirm("Tornando alla Home l'operazione verrà annullata. Continuare?")) {
+    window.location.href = "Dashboard.html";
+  }
+}
+</script>
+
+</body>
+</html>

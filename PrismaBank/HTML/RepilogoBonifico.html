@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FinFlow – Conferma Bonifico</title>
+<script src="../JS/refresh.js"></script>6
+<link rel="stylesheet" href="../CSS/bonifico.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+</head>
+<body>
+
+
+<div class="page">
+<header class="topbar">
+<button class="back-btn" onclick="history.back()">
+<i class="fas fa-arrow-left"></i> Modifica
+</button>
+<h1>Conferma Bonifico</h1>
+</header>
+
+
+<main class="content single">
+<section class="card">
+<h2>Riepilogo Operazione</h2>
+
+<div class="summary-row"><span>Beneficiario</span><strong id="r-beneficiario"></strong></div>
+<div class="summary-row"><span>IBAN</span><strong id="r-iban"></strong></div>
+<div class="summary-row"><span>Importo</span><strong id="r-importo"></strong></div>
+<div class="summary-row"><span>Data esecuzione</span><strong id="r-data"></strong></div>
+<div class="summary-row"><span>Causale</span><strong id="r-causale"></strong></div>
+
+<div class="alert">
+<i class="fas fa-shield-halved"></i>
+Verifica attentamente i dati prima di confermare l’operazione.
+</div>
+
+
+<div class="actions">
+<button class="secondary-btn" onclick="history.back()">Annulla</button>
+<button class="primary-btn" onclick="confirmTransfer()">Conferma Bonifico</button>
+</div>
+</section>
+</main>
+</div>
+
+
+<script>
+    // carico i dati inseriti
+    document.addEventListener("DOMContentLoaded", () => 
+    {
+        const data = JSON.parse(sessionStorage.getItem("bonifico"));
+        if (!data) 
+        {
+            alert("Nessun bonifico da riepilogare");
+            window.location.href = "bonifico.html";
+        }
+
+        document.querySelector("#r-beneficiario").textContent = data.beneficiario;
+        document.querySelector("#r-iban").textContent = data.iban;
+        // fromatto con due decimali l'importo
+        const importoFormattato = Number(data.importo).toLocaleString("it-IT", { style: "currency", currency: "EUR", minimumFractionDigits: 2});
+        document.querySelector("#r-importo").textContent = importoFormattato;
+        document.querySelector("#r-data").textContent = new Date(data.data).toLocaleDateString("it-IT", { day: "2-digit",  month: "long", year: "numeric" });
+
+        document.querySelector("#r-causale").textContent = data.causale;
+    });
+
+    // confermo la transizione, tonro alla pagina del bonifico
+    async function confirmTransfer() 
+    {
+        const dati = JSON.parse(sessionStorage.getItem("bonifico"));
+        if (!dati) 
+        {
+            alert("Nesswdwdwun bonifico da riepilogare");
+            window.location.href = "bonifico.html";
+        }
+
+        // chiamo la funzione che invia il bonfico
+        var res = await inviaBonifico();
+
+        // setto gli storici, ed elimino questa sessione di bonfico. torno alla schermata
+        sessionStorage.removeItem("bonifico");    
+        window.location.href = "bonifico.html";
+    }
+
+    // funzione che invia il bonifico
+    async function inviaBonifico()
+    {
+        // ottengo i dati del bonifcio
+        const dati = JSON.parse(sessionStorage.getItem("bonifico"));
+
+        // se non validi esco
+        if (!dati) 
+        {
+            alert("Bonifico non valido");
+            return;
+        }
+
+        // salvo i parametri
+        const { iban, beneficiario, importo, causale } = dati;
+
+        console.log("Bonifico:", dati);
+
+        try {
+            const res = await apiFetch("/WireTransfer/SendTransfer", {
+                method: "POST",
+                body: JSON.stringify({
+                    ibanDestinatario: iban,
+                    nomeDestinatario: beneficiario,
+                    importo: parseFloat(importo),
+                    causale: causale
+                })
+            });
+
+            if (!res.ok) {
+                throw new Error(await res.text());
+            }
+
+            console.log("Bonifico eseguito");
+
+            alert("Bonifico eseguito con successo");
+            
+            return true;
+        }
+        catch (err) {
+            console.error("Errore bonifico:", err);
+            alert(err.message || "Errore durante il bonifico");
+            return false;
+        }
+    }
+
+</script>
+</body>
+</html>

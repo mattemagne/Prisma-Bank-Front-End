@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrazione</title>
+    <link rel="stylesheet" href="../CSS/login.css">
+    
+    <!-- JS registrazione -->
+    <script src="../JS/refresh.js" defer></script>
+    <script src="../JS/register.js" defer></script>
+</head>
+<body>
+
+<div class="register-container">
+
+    <h1>Crea un nuovo conto</h1>
+    <p>Compila i campi per registrarti</p>
+
+    <form id="registerForm">
+
+        <!-- Nome -->
+        <div class="form-group">
+            <label for="name">Nome completo</label>
+            <input type="text" id="name" required>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+            <label for="password">Password</label>
+
+            <div style="position: relative;">
+                <input type="password" id="password" required>
+
+                <span id="togglePassword1"
+                      class="password-toggle"
+                      style="
+                        position: absolute;
+                        right: 12px;
+                        top: 40%;
+                        transform: translateY(-40%);
+                        cursor: pointer;
+                        font-size: 22px;
+                        color: #2f61c8;
+                        user-select: none;
+                      ">
+                    👁️
+                </span>
+            </div>
+        </div>
+
+        <!-- Conferma password -->
+        <div class="form-group">
+            <label for="confirmPassword">Conferma password</label>
+
+            <div style="position: relative;">
+                <input type="password" id="confirmPassword" required>
+
+                <span id="togglePassword2"
+                      class="password-toggle"
+                      style="
+                        position: absolute;
+                        right: 12px;
+                        top: 40%;
+                        transform: translateY(-40%);
+                        cursor: pointer;
+                        font-size: 22px;
+                        color: #2f61c8;
+                        user-select: none;
+                      ">
+                    👁️
+                </span>
+            </div>
+        </div>
+
+        <!-- Accetta termini -->
+        <div class="form-group" style="display:flex; align-items:first baseline; gap:10px; margin-bottom:20px;">
+            <input type="checkbox" id="terms" required>
+            <label for="terms">Accetto i termini e le condizioni</label>
+        </div>
+
+        <!-- Submit -->
+        <button class="btn" type="submit">Registrati</button>
+
+        <!-- Errori -->
+        <div id="error" style="display:none; margin-top:10px;"></div>
+        <div id="success" style="display:none; margin-top:10px;"></div>
+    </form>
+
+    <a href="Login.html" class="login-link" style="margin-top:20px;">
+        Hai già un conto? Accedi
+    </a>
+
+</div>
+
+
+<!-- Script mostra/nascondi password -->
+<script>
+    function setupTogglePassword(toggleId, inputId) {
+        const toggle = document.getElementById(toggleId);
+        const input = document.getElementById(inputId);
+
+        toggle.addEventListener("click", () => {
+            const isPassword = input.type === "password";
+            input.type = isPassword ? "text" : "password";
+            toggle.textContent = isPassword ? "🙈" : "👁️";
+
+            // animazione clic
+            toggle.style.transform = "translateY(-40%) scale(1.3)";
+            setTimeout(() => { toggle.style.transform = "translateY(-40%) scale(1)";}, 150);
+        });
+    }
+
+    setupTogglePassword("togglePassword1", "password");
+    setupTogglePassword("togglePassword2", "confirmPassword");
+</script>
+
+</body>
+</html>

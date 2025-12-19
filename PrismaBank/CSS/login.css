@@ -1,0 +1,154 @@
+/* Font coerente con dashboard (Inter) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #4270f4;
+    --primary-light: #edf0fb;
+    --primary-dark: #0f2a65;
+    --gray-light: #f5f7ff;
+    --gray-medium: #e6e9f4;
+    --gray-dark: #828795;
+    --white: #ffffff;
+    --text-primary: #262a39;
+    --text-secondary: #6c7380;
+    --border-radius: 18px;
+    --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+/* Sfondo coerente con dashboard */
+body {
+    background-color: var(--gray-light);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Container principale */
+.register-container,
+.login-container {
+    width: 380px;
+    margin: 60px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+/* Titoli */
+.register-container h1,
+.login-container h1 {
+    margin-bottom: 10px;
+    font-size: 26px;
+    color: #2f61c8;
+}
+
+/* Sottotitolo */
+.register-container p,
+.login-container p {
+    margin-bottom: 25px;
+    color: #555;
+    font-size: 15px;
+}
+
+/* Form-group */
+.form-group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+/* Label */
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+/* Input campi */
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #2f61c8;
+    outline: none;
+}
+
+/* Bottone */
+.btn {
+    width: 100%;
+    background: #2f61c8;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    font-size: 17px;
+    font-weight: bold;
+    transition: background 0.3s;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background: #234fa3;
+}
+
+/* Link login/register */
+.login-link {
+    display: inline-block;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #2f61c8;
+    text-decoration: none;
+}
+
+.login-link:hover {
+    text-decoration: underline;
+}
+
+/* Errori e Successi */
+#error {
+    color: #d64545;
+    padding: 10px;
+    border: 1px solid #d64545;
+    border-radius: 6px;
+    background: #ffd4d4;
+}
+
+#success {
+    color: #2e944b;
+    padding: 10px;
+    border: 1px solid #2e944b;
+    border-radius: 6px;
+    background: #d9ffe5;
+}
+
+/* Icona mostra/nascondi password */
+.password-toggle {
+    transition: transform 0.15s ease;
+}
